@@ -1,0 +1,8 @@
+video_id,trending_date,title,channel_title,category_id,publish_time,views,likes,dislikes,comment_count,country
+aaa,18.03.01,OFFICIAL MUSIC VIDEO,Band,10,2018-01-01T10:00:00.000Z,200000,10,1,400,US
+aaa,18.05.01,OFFICIAL MUSIC VIDEO,Band,10,2018-01-01T10:00:00.000Z,300000,20,2,450,US
+aaa,18.05.01,OFFICIAL MUSIC VIDEO,Band,10,2018-01-01T10:00:00.000Z,250000,15,2,420,US
+aaa,18.04.01,OFFICIAL MUSIC VIDEO,Band,10,2018-01-01T10:00:00.000Z,150000,5,1,100,GB
+bbb,18.02.01,quiet gameplay episode,Gamer,20,2018-01-01T23:00:00.000Z,1000,1,0,50,US
+ccc,18.10.01,Look at this!! now,Vlog,22,2018-01-01T00:00:00.000Z,500,1,0,5,GB
+#NAME?,18.02.01,broken row,Nobody,22,2018-01-01T00:00:00.000Z,10,0,0,0,GB
