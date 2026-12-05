@@ -1,4 +1,1 @@
-pandas
-sqlalchemy
-psycopg2-binary
-plotly
+psycopg[binary]==3.3.9
