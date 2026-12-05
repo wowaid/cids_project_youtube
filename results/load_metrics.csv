@@ -1,6 +1,6 @@
 metric,value
-download_and_verify,5.8068
-copy_to_staging,0.2593
-transform,1.2407
-constraints_indexes,0.302
-peak_rss_mib,42.3
+download_and_verify,4.3217
+copy_to_staging,0.2508
+transform,1.0958
+constraints_indexes,0.2009
+peak_rss_mib,42.8

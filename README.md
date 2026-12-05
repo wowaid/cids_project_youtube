@@ -81,11 +81,11 @@ Every benchmark value is the average of 3 runs.
 
 | Measurement | 25% data | 50% data | 100% data |
 | --- | --- | --- | --- |
-| COPY into staging, s | 0.08 | 0.16 | 0.57 |
-| Transform (clean + normalise), s | 0.29 | 0.58 | 2.76 |
-| Keys and indexes, s | 0.08 | 0.15 | 0.31 |
-| **Load total, s** | 0.45 | 0.89 | 3.64 |
-| **Six queries, s** | 0.66 | 1.27 | 2.47 |
+| COPY into staging, s | 0.10 | 0.15 | 0.34 |
+| Transform (clean + normalise), s | 0.38 | 0.76 | 1.89 |
+| Keys and indexes, s | 0.08 | 0.14 | 0.24 |
+| **Load total, s** | 0.55 | 1.06 | 2.47 |
+| **Six queries, s** | 0.69 | 1.22 | 2.30 |
 | Source CSV, MiB | 7.5 | 15.1 | 30.2 |
 | Tables + indexes in the database, MiB | 12.8 | 23.8 | 43.3 |
 
@@ -93,51 +93,51 @@ Every benchmark value is the average of 3 runs.
 
 | Measurement | 25% data | 50% data | 100% data |
 | --- | --- | --- | --- |
-| 01_country_uniqueness | 0.022 | 0.047 | 0.194 |
-| 02_music_gaming | 0.028 | 0.055 | 0.142 |
-| 03_drama_score | 0.035 | 0.057 | 0.164 |
-| 04_longest_trending | 0.044 | 0.087 | 0.230 |
-| 05_time_to_trend | 0.039 | 0.104 | 0.168 |
-| 06_shouty_titles | 0.497 | 0.919 | 1.577 |
+| 01_country_uniqueness | 0.023 | 0.043 | 0.156 |
+| 02_music_gaming | 0.030 | 0.053 | 0.130 |
+| 03_drama_score | 0.035 | 0.054 | 0.136 |
+| 04_longest_trending | 0.043 | 0.085 | 0.162 |
+| 05_time_to_trend | 0.044 | 0.092 | 0.147 |
+| 06_shouty_titles | 0.515 | 0.897 | 1.564 |
 
 ### Optimisation experiments
 
 | Query at 100% of the data | without keys, s | with keys, s |
 | --- | --- | --- |
-| Q1: subquery evaluated twice | 0.802 | 0.548 |
-| Q1: window function (used) | 0.271 | 0.194 |
-| Q6: one regex replacement per character | 6.977 | 7.112 |
-| Q6: replacement of whole runs (used) | 1.597 | 1.577 |
+| Q1: subquery evaluated twice | 0.492 | 0.547 |
+| Q1: window function (used) | 0.206 | 0.156 |
+| Q6: one regex replacement per character | 6.851 | 6.877 |
+| Q6: replacement of whole runs (used) | 1.609 | 1.564 |
 
 ### Full run, from `docker compose up` on an empty database (seconds)
 
 | Step | average of runs |
 | --- | --- |
-| total (database start-up included) | 16.14 |
-| loader: download and verify | 5.52 |
-| loader: COPY | 0.26 |
-| loader: transform | 1.33 |
-| loader: keys and indexes | 0.28 |
-| processor: six queries | 2.83 |
+| total (database start-up included) | 18.53 |
+| loader: download and verify | 6.85 |
+| loader: COPY | 0.33 |
+| loader: transform | 2.01 |
+| loader: keys and indexes | 0.27 |
+| processor: six queries | 2.63 |
 
 ### Peak memory
 
 | Container | peak, MiB | how measured |
 | --- | --- | --- |
-| loader | 29 | docker stats, 1 sample/s |
+| loader | 41 | docker stats, 1 sample/s |
 | loader (RSS) | 43 | process peak RSS |
-| postgres | 118 | docker stats, 1 sample/s |
+| postgres | 120 | docker stats, 1 sample/s |
 | postgres (during benchmark) | 200 | docker stats, 1 sample/s |
-| processor | 38 | docker stats, 1 sample/s |
+| processor | 24 | docker stats, 1 sample/s |
 | processor (RSS) | 39 | process peak RSS |
 
 Whole database on disk at 100%: 50.8 MiB (`pg_database_size`), source CSV: 30.2 MiB.
 
 ### What the numbers mean
 
-- 4x the data took 8.0x the load time and 3.7x the query time.
+- 4x the data took 4.5x the load time and 3.3x the query time.
 - Disk space grew 3.4x; at 100% the tables with indexes take 1.44x the size of the CSV file.
-- The window function makes Q1 2.8x faster; replacing whole runs makes Q6 4.5x faster.
+- The window function makes Q1 3.5x faster; replacing whole runs makes Q6 4.4x faster.
 <!-- measurements:end -->
 
 Measurements of the first version, for comparison: [docs/baseline.md](docs/baseline.md).
