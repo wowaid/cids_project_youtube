@@ -1,0 +1,4 @@
+total (database start-up included),loader: download and verify,loader: COPY,loader: transform,loader: keys and indexes,processor: six queries
+17.362,6.58,0.275,1.407,0.255,2.875
+15.147,4.171,0.252,1.341,0.276,3.071
+15.919,5.807,0.259,1.241,0.302,2.554

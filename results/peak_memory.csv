@@ -1,0 +1,7 @@
+container,peak_mib,method
+loader,29.4,"docker stats, 1 sample/s"
+loader (RSS),43.3,process peak RSS
+postgres,118.3,"docker stats, 1 sample/s"
+postgres (during benchmark),200.1,"docker stats, 1 sample/s"
+processor,37.8,"docker stats, 1 sample/s"
+processor (RSS),39.2,process peak RSS
