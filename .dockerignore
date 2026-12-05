@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!src
+!sql
+!data/reference
+**/__pycache__

@@ -1,0 +1,24 @@
+// Rebuild the picture:  dot -Tpng -Gdpi=130 docs/architecture.dot -o docs/architecture.png
+digraph architecture {
+  rankdir=LR; nodesep=0.5; ranksep=0.9;
+  node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+
+  source [label="GitHub\nyoutube_trending.csv"];
+  subgraph cluster_compose {
+    label="docker compose"; style=dashed; fontname="Helvetica";
+    loader    [label="loader\nextract + load"];
+    db        [label="postgres\nstaging -> categories,\nvideos, trending", shape=cylinder, style=""];
+    processor [label="processor\n6 SQL queries + report"];
+    benchmark [label="benchmark (on demand)\nschema \"bench\"", style="rounded,dashed"];
+  }
+  results [label="results/\nCSV + report.html", shape=folder, style=""];
+  user    [label="User\nbrowser"];
+
+  source -> loader    [label="CSV file (HTTPS)"];
+  loader -> db        [label="COPY + SQL"];
+  db -> processor     [label="query results"];
+  processor -> results[label="files"];
+  results -> user     [label="HTML page"];
+  benchmark -> db     [label="timed loads\nand queries", style=dashed, dir=both];
+}

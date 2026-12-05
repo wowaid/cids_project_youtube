@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: youtube
+          POSTGRES_USER: youtube
+          POSTGRES_PASSWORD: youtube
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U youtube" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -v -rs
+
+  compose:
+    # Proves the "one command" requirement on a clean machine.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build -d
+      - run: test "$(docker wait $(docker compose ps -a -q processor))" = "0"
+      - run: test -s results/report.html
+      - if: always()
+        run: docker compose logs

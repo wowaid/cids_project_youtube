@@ -1,52 +1,57 @@
+name: youtube-trending
+
+x-db-env: &db-env
+  POSTGRES_DB: ${POSTGRES_DB:-youtube}
+  POSTGRES_USER: ${POSTGRES_USER:-youtube}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-youtube}
+
+# Settings shared by the three containers that run our own code.
+x-pipeline: &pipeline
+  build: .
+  environment: &pipeline-env
+    <<: *db-env
+    DB_HOST: postgres
+    RESULTS_DIR: /app/results
+    DATA_URL: ${DATA_URL:-}
+  volumes:
+    - ./results:/app/results
+
 services:
   postgres:
     image: postgres:16
-    container_name: youtube_postgres
-    environment:
-      POSTGRES_DB: youtube
-      POSTGRES_USER: youtube
-      POSTGRES_PASSWORD: youtube
-    ports:
-      - "5432:5432"
+    environment: *db-env
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U youtube -d youtube"]
-      interval: 5s
+      # -h 127.0.0.1: during first start-up PostgreSQL runs a temporary server that
+      # listens only on a socket; a TCP check does not report it as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
       timeout: 5s
-      retries: 10
+      retries: 30
 
   loader:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
-    container_name: youtube_loader
-    environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: youtube
-      DB_USER: youtube
-      DB_PASSWORD: youtube
+    <<: *pipeline
+    command: ["load"]
     depends_on:
       postgres:
         condition: service_healthy
 
   processor:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile.processor
-    container_name: youtube_processor
-    environment:
-      DB_HOST: postgres
-      DB_PORT: 5432
-      DB_NAME: youtube
-      DB_USER: youtube
-      DB_PASSWORD: youtube
+    <<: *pipeline
+    command: ["process"]
     depends_on:
       loader:
         condition: service_completed_successfully
-    volumes:
-      - ./results:/app/results
+
+  # Not started by `docker compose up`; see "Measurements" in the README.
+  benchmark:
+    <<: *pipeline
+    command: ["benchmark"]
+    profiles: ["bench"]
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:
