@@ -1,7 +1,7 @@
 query,processing_time_seconds
-01_country_uniqueness.sql,0.8596438340027817
-02_music_gaming.sql,0.04112958296900615
-03_drama_score.sql,0.12152912502642721
-04_longest_trending.sql,0.3949729999876581
-05_time_to_trend.sql,0.42619000002741814
-06_shouty_titles.sql,7.206984129035845
+01_country_uniqueness.sql,0.851709833019413
+02_music_gaming.sql,0.04543616698356345
+03_drama_score.sql,0.13856649998342618
+04_longest_trending.sql,0.4204426259966567
+05_time_to_trend.sql,0.4308045409852639
+06_shouty_titles.sql,7.288804419978987

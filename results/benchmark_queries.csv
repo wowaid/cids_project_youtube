@@ -1,0 +1,7 @@
+query,25%,50%,100%
+01_country_uniqueness.sql,0.2267,0.4011,1.0616
+02_music_gaming.sql,0.0237,0.0294,0.0538
+03_drama_score.sql,0.0569,0.0981,0.2088
+04_longest_trending.sql,0.0964,0.187,0.4257
+05_time_to_trend.sql,0.13,0.2457,0.4764
+06_shouty_titles.sql,1.9004,3.6003,4.963
